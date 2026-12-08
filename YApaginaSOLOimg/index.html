@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Mi tienda online">
+    <title>Mi Tienda</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cotizacion.css">
+</head>
+
+<body>
+
+<!-- =========================
+     ENCABEZADO
+========================== -->
+
+<header class="header">
+
+    <div class="container header-content">
+
+        <!-- LOGO -->
+        <a href="index.html" class="logo">
+            MI <span>TIENDA</span>
+        </a>
+
+        <!-- MENÚ -->
+        <nav class="menu">
+            <a href="index.html" class="active">
+                Inicio
+            </a>
+
+            <a href="#productos">
+                Productos
+            </a>
+
+             <a href="#ofertas">
+                Ofertas
+            </a>
+
+            <a href="#contacto">
+                Contacto
+            </a>
+        </nav>
+
+        <!-- CARRITO -->
+        <a href="carrito.html" class="cart-button">
+
+            <span class="cart-icon">🛒</span>
+
+            <span>
+                Carrito
+            </span>
+
+            <span id="cart-count">
+                0
+            </span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     CONTENIDO PRINCIPAL
+========================== -->
+
+<main>
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section id="ofertas" class="hero">
+
+        <div class="hero-decoration hero-decoration-1"></div>
+        <div class="hero-decoration hero-decoration-2"></div>
+
+        <div class="container hero-content">
+
+            <!-- TEXTO -->
+            <div class="hero-text">
+
+                <p class="hero-small">
+                    NUEVA COLECCIÓN
+                </p>
+
+                <h1>
+                    Encuentra
+                    <span>lo que</span>
+                    estás buscando.
+                </h1>
+
+                <p class="hero-description">
+                    Descubre nuestros productos y compra
+                    de manera rápida, sencilla y segura.
+                </p>
+
+                <!-- BOTONES -->
+                <div class="hero-buttons">
+
+                    <a href="#productos" class="hero-button">
+                        Ver productos
+                        <span>→</span>
+                    </a>
+
+                    <a href="https://maps.app.goo.gl/tuF4Le2CwfGXjLet8"
+                    class="hero-link"
+                    target="_blank">
+                        ubicacion
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ELEMENTO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="hero-circle"></div>
+
+                <div class="hero-card hero-card-1">
+                    <span>✦</span>
+                </div>
+
+                <div class="hero-card hero-card-2">
+                    <span>+</span>
+                </div>
+
+                <div class="hero-card hero-card-3">
+                    <span>✦</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INDICADOR DE SCROLL -->
+        <div class="hero-scroll">
+
+            <span></span>
+
+            <p>
+                SCROLL
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PRODUCTOS
+    ========================== -->
+
+    <section id="productos" class="products-section">
+
+        <div class="container">
+
+            <!-- TÍTULO -->
+            <div class="section-title">
+
+                <p>
+                    NUESTRA TIENDA
+                </p>
+
+                <h2>
+                    Productos destacados
+                </h2>
+
+            </div>
+
+
+            <!-- GRID -->
+            <div class="products-grid">
+
+
+                <!-- =========================
+                     PRODUCTO 1
+                ========================== -->
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="../imagenes/fondopara celJ.jpg"
+                            alt="Producto 1"
+                            loading="lazy"
+                        >
+
+                        <!-- VER PRODUCTO -->
+                        <a
+                            href="producto1.html"
+                            class="view-product"
+                        >
+                            mirar modelo
+                        </a>
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3>
+                            GIGANTOGRAFIA
+                        </h3>
+
+                        <p class="product-description">
+                            Descripción del producto.
+                        </p>
+
+                        <p class="product-price">
+                            S/ 49.90
+                        </p>
+
+                        <!-- BOTÓN DETALLES -->
+                        <button 
+                            type="button" 
+                            class="add-cart" 
+                            onclick="window.location.href='producto2.html?producto=gigantografia'"
+                        >
+                            Detalles
+                        </button>
+
+                        <!-- BOTÓN COTIZACIÓN (abre el modal, ya NO redirige) -->
+                        <button
+                            type="button"
+                            class="add-cart cotizar-btn"
+                            data-id="1"
+                            data-name="STIKERS"
+                            data-price="49.90"
+                            data-image="../imagenes/fondopara celJ.jpg"
+                        >
+                            Cotización
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================
+                     PRODUCTO 2
+                ========================== -->
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="../imagenes/MARIO JOSE1.jpg"
+                            alt="Producto 2"
+                            loading="lazy"
+                        >
+
+                        <!-- VER PRODUCTO -->
+                        <a
+                            href="producto1.html"
+                            class="view-product"
+                        >
+                            mirar modelo
+                        </a>
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3>
+                            STIKERS
+                        </h3>
+
+                        <p class="product-description">
+                            Descripción del producto.
+                        </p>
+
+                        <p class="product-price">
+                            S/ 69.90
+                        </p>
+                        <!-- BOTÓN DETALLES -->
+                        <button 
+                            type="button" 
+                            class="add-cart" 
+                            onclick="window.location.href='producto2.html?producto=sticker'"
+                        >
+                            Detalles
+                        </button>
+
+                        <!-- BOTÓN CARRITO -->
+                        <button
+                            type="button"
+                            class="add-cart cotizar-btn"
+                            data-id="1"
+                            data-name="BANNER"
+                            data-price="69.90"
+                            data-image="../imagenes/fondopara celJ.jpg"
+                        >
+                            Cotización
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================
+                     PRODUCTO 3
+                ========================== -->
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="../imagenes/stich.jpg"
+                            alt="Producto 3"
+                            loading="lazy"
+                        >
+
+                        <!-- VER PRODUCTO -->
+                         <a
+                            href="producto1.html"
+                            class="view-product"
+                        >
+                            mirar modelo
+                        </a>
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3>
+                            BANNER
+                        </h3>
+
+                        <p class="product-description">
+                            Descripción del producto.
+                        </p>
+
+                        <p class="product-price">
+                            S/ 89.90
+                        </p>
+                        <!-- BOTÓN DETALLES -->
+                        <button 
+                            type="button" 
+                            class="add-cart" 
+                            onclick="window.location.href='producto2.html?producto=banner'"
+                        >
+                            Detalles
+                        </button>
+
+                        <!-- BOTÓN CARRITO -->
+                        <button
+                            type="button"
+                            class="add-cart cotizar-btn"
+                            data-id="1"
+                            data-name="VINIL"
+                            data-price="89.90"
+                            data-image="../imagenes/fondopara celJ.jpg"
+                        >
+                            Cotización
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- =========================
+                     PRODUCTO 4
+                ========================== -->
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="../imagenes/fondopara celJ.jpg"
+                            alt="Producto 1"
+                            loading="lazy"
+                        >
+
+                        <!-- VER PRODUCTO -->
+                        <a
+                            href="producto1.html"
+                            class="view-product"
+                        >
+                            mirar modelo
+                        </a>
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3>
+                            VINIL
+                        </h3>
+
+                        <p class="product-description">
+                            Descripción del producto.
+                        </p>
+
+                        <p class="product-price">
+                            S/ 49.90
+                        </p>
+
+                        <!-- BOTÓN DETALLES -->
+                        <button 
+                            type="button" 
+                            class="add-cart" 
+                            onclick="window.location.href='producto2.html?producto=vinil'"
+                        >
+                            Detalles
+                        </button>
+
+                        <!-- BOTÓN COTIZACIÓN (abre el modal, ya NO redirige) -->
+                        <button
+                            type="button"
+                            class="add-cart cotizar-btn"
+                            data-id="1"
+                            data-name="IMPRESIÓN UV"
+                            data-price="49.90"
+                            data-image="../imagenes/fondopara celJ.jpg"
+                        >
+                            Cotización
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================
+                     PRODUCTO 5
+                ========================== -->
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="../imagenes/MARIO JOSE1.jpg"
+                            alt="Producto 2"
+                            loading="lazy"
+                        >
+
+                        <!-- VER PRODUCTO -->
+                        <a
+                            href="producto1.html"
+                            class="view-product"
+                        >
+                            mirar modelo
+                        </a>
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3>
+                            IMPRESIÓN UV
+                        </h3>
+
+                        <p class="product-description">
+                            Descripción del producto.
+                        </p>
+
+                        <p class="product-price">
+                            S/ 69.90
+                        </p>
+                        <!-- BOTÓN DETALLES -->
+                        <button 
+                            type="button" 
+                            class="add-cart" 
+                            onclick="window.location.href='producto2.html?producto=uv'"
+                        >
+                            Detalles
+                        </button>
+
+                        <!-- BOTÓN CARRITO -->
+                        <button
+                            type="button"
+                            class="add-cart cotizar-btn"
+                            data-id="1"
+                            data-name="LAMINADO"
+                            data-price="69.90"
+                            data-image="../imagenes/fondopara celJ.jpg"
+                        >
+                            Cotización
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================
+                     PRODUCTO 6
+                ========================== -->
+
+                <article class="product-card">
+
+                    <div class="product-image">
+
+                        <img
+                            src="../imagenes/stich.jpg"
+                            alt="Producto 3"
+                            loading="lazy"
+                        >
+
+                        <!-- VER PRODUCTO -->
+                         <a
+                            href="producto1.html"
+                            class="view-product"
+                        >
+                            mirar modelo
+                        </a>
+
+                    </div>
+
+
+                    <div class="product-info">
+
+                        <h3>
+                            SUBLIMACION
+                        </h3>
+
+                        <p class="product-description">
+                            Descripción del producto.
+                        </p>
+
+                        <p class="product-price">
+                            S/ 89.90
+                        </p>
+                        <!-- BOTÓN DETALLES -->
+                        <button 
+                            type="button" 
+                            class="add-cart" 
+                            onclick="window.location.href='producto2.html?producto=sublimacion'"
+                        >
+                            Detalles
+                        </button>
+
+                        <!-- BOTÓN CARRITO -->
+                        <button
+                            type="button"
+                            class="add-cart cotizar-btn"
+                            data-id="1"
+                            data-name="CUADROS"
+                            data-price="89.90"
+                            data-image="../imagenes/fondopara celJ.jpg"
+                        >
+                            Cotización
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTACTO
+         ESTA SECCIÓN ESTÁ DEBAJO DE LOS PRODUCTOS
+    ====================================================== -->
+
+    <section id="contacto" class="contact-section">
+
+        <div class="container">
+
+            <!-- TÍTULO -->
+            <div class="section-title">
+
+                <p>
+                    CONTÁCTANOS
+                </p>
+
+                <h2>
+                    Estamos para ayudarte
+                </h2>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DE CONTACTO -->
+            <div class="contact-content">
+
+
+                <!-- WHATSAPP -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        📱
+                    </div>
+
+                    <div>
+                        <h3>
+                            WhatsApp
+                        </h3>
+
+                        <p>
+                            Escríbenos para consultar sobre
+                            nuestros productos.
+                        </p>
+
+                        <a
+                            href="https://wa.me/51966895840?text=Hola%2C%20buenas.%20%F0%9F%91%8B%20Estoy%20interesado%20en%20sus%20productos%20y%20quisiera%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20precios%2C%20disponibilidad%20y%20formas%20de%20pago.%20Gracias"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Escribir por WhatsApp
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TELÉFONO -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        ☎️
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Teléfono
+                        </h3>
+
+                        <p>
+                            +51 159 753 456
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CORREO -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        ✉️
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Correo electrónico
+                        </h3>
+
+                        <p>
+                            contacto@mitienda.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HORARIO -->
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        🕐
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Horario de atención
+                        </h3>
+
+                        <p>
+                            Lunes a sábado
+                        </p>
+
+                        <p>
+                            10:00 AM - 8:00 PM
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     PIE DE PÁGINA
+========================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <p>
+            © 2026 Mi Tienda. Todos los derechos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     WHATSAPP FLOTANTE
+========================== -->
+
+<a
+    href="https://wa.me/51966895840?text=Hola%2C%20buenas.%20%F0%9F%91%8B%20Estoy%20interesado%20en%20sus%20productos%20y%20quisiera%20recibir%20m%C3%A1s%20informaci%C3%B3n%20sobre%20precios%2C%20disponibilidad%20y%20formas%20de%20pago.%20Gracias"
+    class="whatsapp-button"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+>
+    📞
+</a>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script src="carrito.js"></script>
+<script src="cotizacion.js"></script>
+
+</body>
+</html>

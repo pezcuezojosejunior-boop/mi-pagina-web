@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ver producto — Imprenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF7; --paper-2:#F1EFE7; --ink:#16171A; --ink-soft:#4B4C50;
+    --line:#D9D6CC; --cyan:#00AEEF; --magenta:#EC1E79; --yellow:#FFD400;
+    --ok:#1E8E5A; --bad:#C23B3B; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;padding:32px 20px 80px;}
+  .wrap{max-width:1220px;margin:0 auto;}
+  .cmyk-bar{display:flex;height:6px;border-radius:4px;overflow:hidden;margin-bottom:22px;}
+  .cmyk-bar span{flex:1;}
+  .cmyk-bar .c{background:var(--cyan);} .cmyk-bar .m{background:var(--magenta);}
+  .cmyk-bar .y{background:var(--yellow);} .cmyk-bar .k{background:var(--ink);}
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  h1{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:.95;margin:4px 0 0;}
+  .breadcrumb{font-size:13px;color:var(--ink-soft);}
+  .breadcrumb b{color:var(--ink);}
+  .product-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+  .product-tabs button{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);cursor:pointer;transition:.15s ease;}
+  .product-tabs button:hover{border-color:var(--ink);color:var(--ink);}
+  .product-tabs button.active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;}
+  .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;}
+  @media (max-width:940px){ .grid{grid-template-columns:1fr;} }
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .panel + .panel{margin-top:16px;}
+  .panel h2{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.03em;}
+  .field{margin-bottom:16px;}
+  select, .qty-input, .num-input{width:100%;padding:9px 10px;border-radius:8px;border:1.5px solid var(--line);font-family:'Inter',sans-serif;font-size:14px;background:#fff;color:var(--ink);}
+  .size-options{display:flex;flex-wrap:wrap;gap:8px;}
+  .size-options button{padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-size:13px;cursor:pointer;color:var(--ink);}
+  .size-options button.active{border-color:var(--magenta);background:#FFF0F6;color:var(--magenta);font-weight:700;}
+  .finish-options{display:flex;gap:10px;flex-wrap:wrap;}
+  .finish-options label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-family:'Inter';text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);cursor:pointer;flex:1;justify-content:center;}
+  .finish-options input{accent-color:var(--magenta);}
+  .qty-row{display:flex;align-items:center;gap:10px;}
+  .qty-row button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-size:16px;cursor:pointer;}
+  .dropzone{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:.15s;background:var(--paper-2);}
+  .dropzone.drag{border-color:var(--cyan);background:#EAF8FF;}
+  .dropzone p{margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);}
+  .dropzone strong{color:var(--ink);}
+  .dropzone input{display:none;}
+  .res-status{margin-top:10px;font-size:12px;font-family:'JetBrains Mono',monospace;padding:8px 10px;border-radius:8px;display:none;}
+  .res-status.ok{display:block;background:#EAF7EF;color:var(--ok);}
+  .res-status.warn{display:block;background:#FDF3DE;color:#8a6a00;}
+  .res-status.bad{display:block;background:#FBEAEA;color:var(--bad);}
+  .price-row{display:flex;justify-content:space-between;align-items:center;padding-top:6px;}
+  .price-row .total{font-family:'Big Shoulders Display',sans-serif;font-size:28px;font-weight:800;}
+  .price-note{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .add-cart{width:100%;margin-top:14px;padding:14px;border:none;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14.5px;letter-spacing:.02em;cursor:pointer;transition:.15s;}
+  .add-cart:hover{background:var(--magenta);}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn-secondary{flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);}
+  .btn-secondary:hover{border-color:var(--magenta);color:var(--magenta);}
+  .two-col{display:flex;gap:10px;}
+  .two-col .field{flex:1;margin-bottom:0;}
+
+  .preview-card{background:var(--ink);border-radius:var(--radius);padding:24px;position:relative;}
+  .reg-mark{position:absolute;width:20px;height:20px;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--cyan);pointer-events:none;}
+  .reg-mark.tl{top:8px;left:8px;} .reg-mark.tr{top:8px;right:8px;}
+  .reg-mark.bl{bottom:8px;left:8px;} .reg-mark.br{bottom:8px;right:8px;}
+  .preview-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
+  .preview-topline span.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#9C9DA3;letter-spacing:.05em;}
+  .lupa-toggle{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;background:rgba(255,255,255,.08);padding:5px 10px;border-radius:999px;cursor:pointer;}
+  .lupa-toggle input{accent-color:var(--magenta);}
+
+  .stage-outer{background:repeating-conic-gradient(#2A2B2F 0% 25%, #232427 0% 50%) 50% / 18px 18px;border-radius:10px;overflow:auto;max-height:540px;display:flex;justify-content:center;padding:18px;}
+  .sheet{position:relative;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.4);flex-shrink:0;}
+  .sheet.empty::after{content:"Sube una imagen para empezar a diseñar tu hoja";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9a978a;}
+
+  .item{position:absolute;cursor:grab;background-size:cover;background-position:center;box-shadow:0 2px 8px rgba(0,0,0,.25);touch-action:none;}
+  .item.selected{outline:2px solid var(--magenta);outline-offset:2px;}
+  .item.kiss-cut::after{content:"";position:absolute;inset:8%;border-radius:10%;border:1.5px dashed rgba(0,0,0,.4);pointer-events:none;}
+  .item.frame-style{border:10px solid #EDE6D6;box-shadow:0 0 0 2px #C9B98F inset,0 10px 20px rgba(0,0,0,.35);}
+  .item.grommets::before, .item.grommets::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#111;border:1.5px solid #999;top:4px;left:4px;}
+  .item.grommets::after{left:auto;right:4px;}
+  .resize-handle{position:absolute;right:-6px;bottom:-6px;width:14px;height:14px;background:var(--magenta);border:2px solid #fff;border-radius:50%;cursor:nwse-resize;}
+  .item-toolbar{position:absolute;display:flex;gap:6px;transform:translateY(-130%);z-index:20;}
+  .item-toolbar button{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:5px 8px;border-radius:6px;border:none;cursor:pointer;background:var(--ink);color:#fff;}
+  .item-toolbar button.danger{background:var(--bad);}
+
+  .magnifier{position:absolute;width:150px;height:150px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.45);pointer-events:none;display:none;background-repeat:no-repeat;z-index:30;}
+
+  .sheet-readout{font-family:'JetBrains Mono',monospace;color:#fff;font-size:12.5px;text-align:center;background:rgba(255,255,255,.06);border-radius:8px;padding:9px;margin-top:14px;}
+  .sheet-readout b{color:var(--yellow);}
+  .sheet-readout.grown{background:rgba(236,30,121,.18);}
+  .hint{font-size:12px;color:#9C9DA3;text-align:center;margin-top:8px;}
+  .lupa-power-row{display:flex;align-items:center;gap:10px;margin-top:10px;opacity:.4;pointer-events:none;transition:.15s;}
+  .lupa-power-row.active{opacity:1;pointer-events:auto;}
+  .lupa-power-row input{flex:1;accent-color:var(--magenta);}
+  .lupa-power-row span{font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cmyk-bar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+  <header class="top">
+    <div>
+      <div class="eyebrow">Imprenta · Ficha de producto</div>
+      <h1 id="productTitle">Gigantografía</h1>
+      <div class="breadcrumb">Inicio / Productos / <b id="crumbProduct">Gigantografía</b></div>
+    </div>
+  </header>
+  <div class="product-tabs" id="tabs"></div>
+
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <h2>Tu diseño</h2>
+        <div class="field">
+          <label>Subir imagen</label>
+          <div class="dropzone" id="dropzone">
+            <div>📤</div>
+            <p><strong>Clic o arrastra tu imagen aquí</strong></p>
+            <p>Si tienes un elemento seleccionado en la hoja, se reemplaza su imagen. Si no, se crea uno nuevo.</p>
+            <input type="file" id="fileInput" accept="image/*">
+          </div>
+          <div class="res-status" id="resStatus"></div>
+        </div>
+        <div class="field">
+          <label>Tamaño del elemento seleccionado (cm)</label>
+          <div class="two-col">
+            <div class="field"><input class="num-input" id="itemW" type="number" min="1" step="0.5" placeholder="Ancho"></div>
+            <div class="field"><input class="num-input" id="itemH" type="number" min="1" step="0.5" placeholder="Alto" disabled></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="dupBtn">⧉ Duplicar</button>
+          <button class="btn-secondary" id="delBtn">✕ Eliminar</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn-secondary" id="fillBtn">▦ Rellenar hoja automáticamente</button>
+          <button class="btn-secondary" id="clearBtn">Vaciar hoja</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Tamaño de la hoja</h2>
+        <div class="field">
+          <label>Formatos disponibles</label>
+          <div class="size-options" id="sizeOptions"></div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Acabado</label>
+          <div class="finish-options" id="finishOptions"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Cantidad y precio</h2>
+        <div class="field">
+          <label>Cantidad de hojas / unidades</label>
+          <div class="qty-row">
+            <button type="button" id="qtyMinus">–</button>
+            <input class="qty-input" id="qtyInput" type="number" value="1" min="1" style="text-align:center;">
+            <button type="button" id="qtyPlus">+</button>
+          </div>
+        </div>
+        <div class="price-row"><span>Total estimado</span><span class="total" id="totalPrice">S/ 0.00</span></div>
+        <div class="price-note" id="priceNote">Precio referencial, sujeto a confirmación.</div>
+        <button class="add-cart" id="addCart">Añadir al carrito</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="preview-card">
+        <div class="reg-mark tl">+</div><div class="reg-mark tr">+</div>
+        <div class="reg-mark bl">+</div><div class="reg-mark br">+</div>
+        <div class="preview-topline">
+          <span class="lbl">VISTA PREVIA · ARRASTRA, REDIMENSIONA Y DUPLICA</span>
+          <label class="lupa-toggle"><input type="checkbox" id="lupaToggle"> Activar lupa 🔍</label>
+        </div>
+        <div class="stage-outer" id="stageOuter">
+          <div class="sheet empty" id="sheet"></div>
+        </div>
+        <div class="lupa-power-row" id="lupaPowerRow">
+          <span>Potencia</span>
+          <input type="range" id="lupaSlider" min="15" max="40" value="25">
+          <span id="lupaVal">2.5×</span>
+        </div>
+        <div class="sheet-readout" id="sheetReadout">Elige un formato y sube tu imagen para comenzar.</div>
+        <p class="hint">Las marcas (+) y la lupa son solo referencia visual; no forman parte del archivo final de impresión.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = {
+  gigantografia:{ label:"Gigantografía", itemClass:"grommets", kissCut:false,
+    sizes:[["1 x 1 m",100,100],["2 x 1 m",200,100],["3 x 2 m",300,200],["4 x 3 m",400,300]],
+    finishes:["Lona 13 oz","Backlight","Vinil banner"], recDpiMin:30, recDpiGood:70,
+    pricePerUnit:35, priceUnitLabel:"m²", defaultItemPct:0.9 },
+  tarjetas:{ label:"Tarjetas Volantes", itemClass:"", kissCut:false,
+    sizes:[["Plancha A4",21,29.7],["Plancha A3",29.7,42],["Plancha 50x70",50,70]],
+    finishes:["Couché mate","Couché brillante","Cartulina texturizada"], recDpiMin:150, recDpiGood:300,
+    pricePerUnit:45, priceUnitLabel:"millar", defaultItemPct:0.28, defaultItemRatio:[9,5.5] },
+  stickers:{ label:"Stickers con Semicorte", itemClass:"kiss-cut", kissCut:true,
+    sizes:[["Plancha A4",21,29.7],["Plancha A3",29.7,42],["Plancha 50x70",50,70]],
+    finishes:["Vinil blanco","Vinil transparente","Papel adhesivo"], recDpiMin:150, recDpiGood:300,
+    pricePerUnit:25, priceUnitLabel:"plancha", defaultItemPct:0.22 },
+  vinil:{ label:"Vinil Adhesivo", itemClass:"", kissCut:false,
+    sizes:[["1 m lineal",100,60],["2 m lineal",200,60],["5 m lineal",500,60]],
+    finishes:["Vinil mate","Vinil brillante","Microperforado (one way)"], recDpiMin:60, recDpiGood:100,
+    pricePerUnit:28, priceUnitLabel:"m lineal", defaultItemPct:0.8 },
+  cuadro:{ label:"Cuadro de Firma", itemClass:"frame-style", kissCut:false,
+    sizes:[["40 x 50 cm",40,50],["50 x 70 cm",50,70],["60 x 90 cm",60,90]],
+    finishes:["Canvas + bastidor","MDF con marco","Foam board"], recDpiMin:100, recDpiGood:200,
+    pricePerUnit:80, priceUnitLabel:"unidad", defaultItemPct:0.85 },
+  boletas:{ label:"Boletas", itemClass:"", kissCut:false,
+    sizes:[["1/2 carta",14,21],["1/3 carta",14,10],["Rollo continuo",8,100]],
+    finishes:["Papel bond autocopiativo","Papel térmico"], recDpiMin:150, recDpiGood:300,
+    pricePerUnit:18, priceUnitLabel:"talonario", defaultItemPct:0.8 }
+};
+
+let state = { product:"gigantografia", sizeIndex:0, finishIndex:0, items:[], selectedId:null, nextId:1, lupaOn:false, lupaPower:2.5 };
+let scalePxPerCm = 10;
+
+const tabsEl = document.getElementById("tabs");
+Object.keys(PRODUCTS).forEach(key=>{
+  const btn = document.createElement("button");
+  btn.textContent = PRODUCTS[key].label; btn.dataset.key = key;
+  btn.addEventListener("click", ()=>selectProduct(key));
+  tabsEl.appendChild(btn);
+});
+
+function selectProduct(key){
+  state.product = key; state.sizeIndex = 0; state.finishIndex = 0;
+  state.items = []; state.selectedId = null;
+  [...tabsEl.children].forEach(b=>b.classList.toggle("active", b.dataset.key===key));
+  document.getElementById("productTitle").textContent = PRODUCTS[key].label;
+  document.getElementById("crumbProduct").textContent = PRODUCTS[key].label;
+  renderSizes(); renderFinishes(); renderSheet(); updatePrice();
+}
+
+const sizeEl = document.getElementById("sizeOptions");
+function renderSizes(){
+  sizeEl.innerHTML = "";
+  PRODUCTS[state.product].sizes.forEach((s,i)=>{
+    const b = document.createElement("button"); b.type="button"; b.textContent = s[0];
+    if(i===state.sizeIndex) b.classList.add("active");
+    b.addEventListener("click", ()=>{ state.sizeIndex=i; renderSizes(); renderSheet(); });
+    sizeEl.appendChild(b);
+  });
+}
+const finishEl = document.getElementById("finishOptions");
+function renderFinishes(){
+  finishEl.innerHTML = "";
+  PRODUCTS[state.product].finishes.forEach((f,i)=>{
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="radio" name="finish" ${i===state.finishIndex?"checked":""}> ${f}`;
+    label.querySelector("input").addEventListener("change", ()=>{ state.finishIndex=i; });
+    finishEl.appendChild(label);
+  });
+}
+
+const sheetEl = document.getElementById("sheet");
+const stageOuter = document.getElementById("stageOuter");
+const magnifier = document.createElement("div");
+magnifier.className = "magnifier"; sheetEl.appendChild(magnifier);
+
+function sheetDimsCm(){
+  const s = PRODUCTS[state.product].sizes[state.sizeIndex];
+  return { w:s[1], h:s[2] };
+}
+
+function renderSheet(){
+  const dims = sheetDimsCm();
+  const maxStagePx = 560;
+  scalePxPerCm = Math.max(2, Math.min(maxStagePx/dims.w, 40));
+  let neededHeightCm = dims.h;
+  state.items.forEach(it=>{ neededHeightCm = Math.max(neededHeightCm, it.y+it.h+1); });
+  sheetEl.style.width = (dims.w*scalePxPerCm)+"px";
+  sheetEl.style.height = (neededHeightCm*scalePxPerCm)+"px";
+  sheetEl.classList.toggle("empty", state.items.length===0);
+
+  [...sheetEl.querySelectorAll(".item")].forEach(n=>n.remove());
+  [...sheetEl.querySelectorAll(".item-toolbar")].forEach(n=>n.remove());
+
+  state.items.forEach(it=>{
+    const div = document.createElement("div");
+    div.className = "item " + (PRODUCTS[state.product].itemClass||"");
+    div.dataset.id = it.id;
+    div.style.left = (it.x*scalePxPerCm)+"px";
+    div.style.top = (it.y*scalePxPerCm)+"px";
+    div.style.width = (it.w*scalePxPerCm)+"px";
+    div.style.height = (it.h*scalePxPerCm)+"px";
+    div.style.backgroundImage = `url(${it.src})`;
+    if(it.id===state.selectedId) div.classList.add("selected");
+    const handle = document.createElement("div");
+    handle.className = "resize-handle";
+    div.appendChild(handle);
+    sheetEl.appendChild(div);
+    attachItemEvents(div, handle, it);
+  });
+
+  if(state.selectedId){
+    const sel = state.items.find(i=>i.id===state.selectedId);
+    if(sel){
+      const tb = document.createElement("div");
+      tb.className = "item-toolbar";
+      tb.style.left = (sel.x*scalePxPerCm)+"px";
+      tb.style.top = (sel.y*scalePxPerCm)+"px";
+      tb.innerHTML = `<button id="tbDup">⧉ Duplicar</button><button id="tbDel" class="danger">✕</button>`;
+      sheetEl.appendChild(tb);
+      tb.querySelector("#tbDup").addEventListener("click", e=>{e.stopPropagation(); duplicateSelected();});
+      tb.querySelector("#tbDel").addEventListener("click", e=>{e.stopPropagation(); deleteSelected();});
+    }
+  }
+  updateReadout(neededHeightCm, dims);
+  updateItemFields();
+}
+
+function updateReadout(neededHeightCm, dims){
+  const readout = document.getElementById("sheetReadout");
+  const grown = neededHeightCm > dims.h + 0.05;
+  readout.classList.toggle("grown", grown);
+  if(state.items.length===0){
+    readout.innerHTML = `Formato base: <b>${dims.w} x ${dims.h} cm</b>`;
+  } else if(grown){
+    readout.innerHTML = `Tu hoja creció a <b>${dims.w} x ${neededHeightCm.toFixed(1)} cm</b> para que quepa tu diseño (base ${dims.h} cm).`;
+  } else {
+    readout.innerHTML = `Hoja: <b>${dims.w} x ${dims.h} cm</b> · Elementos colocados: <b>${state.items.length}</b>`;
+  }
+}
+
+function selectItem(id){ state.selectedId = id; renderSheet(); }
+
+function updateItemFields(){
+  const wInput = document.getElementById("itemW");
+  const sel = state.items.find(i=>i.id===state.selectedId);
+  if(!sel){ wInput.value=""; wInput.disabled = true; return; }
+  wInput.disabled = false;
+  wInput.value = sel.w.toFixed(1);
+  checkResolutionFor(sel);
+}
+document.getElementById("itemW").addEventListener("input", e=>{
+  const sel = state.items.find(i=>i.id===state.selectedId);
+  if(!sel) return;
+  const newW = Math.max(1, Number(e.target.value)||sel.w);
+  sel.h = newW * (sel.ratio ? 1/sel.ratio : sel.h/sel.w);
+  sel.w = newW;
+  renderSheet();
+});
+
+function attachItemEvents(div, handle, it){
+  div.addEventListener("pointerdown", e=>{
+    if(e.target===handle) return;
+    selectItem(it.id);
+    const startX=e.clientX, startY=e.clientY, origX=it.x, origY=it.y;
+    div.setPointerCapture(e.pointerId);
+    function onMove(ev){
+      const dxCm = (ev.clientX-startX)/scalePxPerCm;
+      const dyCm = (ev.clientY-startY)/scalePxPerCm;
+      it.x = Math.max(0, origX+dxCm);
+      it.y = Math.max(0, origY+dyCm);
+      div.style.left = (it.x*scalePxPerCm)+"px";
+      div.style.top = (it.y*scalePxPerCm)+"px";
+    }
+    function onUp(ev){
+      div.removeEventListener("pointermove", onMove);
+      div.removeEventListener("pointerup", onUp);
+      renderSheet();
+    }
+    div.addEventListener("pointermove", onMove);
+    div.addEventListener("pointerup", onUp);
+  });
+  handle.addEventListener("pointerdown", e=>{
+    e.stopPropagation(); selectItem(it.id);
+    const startX=e.clientX, origW=it.w, ratio=it.w/it.h;
+    handle.setPointerCapture(e.pointerId);
+    function onMove(ev){
+      const dCm = (ev.clientX-startX)/scalePxPerCm;
+      it.w = Math.max(2, origW+dCm);
+      it.h = it.w/ratio;
+      div.style.width = (it.w*scalePxPerCm)+"px";
+      div.style.height = (it.h*scalePxPerCm)+"px";
+    }
+    function onUp(){
+      handle.removeEventListener("pointermove", onMove);
+      handle.removeEventListener("pointerup", onUp);
+      renderSheet();
+    }
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener("pointerup", onUp);
+  });
+  div.addEventListener("mousemove", e=>magnifierMove(e, div, it));
+  div.addEventListener("mouseleave", ()=>{ magnifier.style.display="none"; });
+}
+
+sheetEl.addEventListener("pointerdown", e=>{ if(e.target===sheetEl) selectItem(null); });
+
+function magnifierMove(e, div, it){
+  if(!state.lupaOn) { magnifier.style.display="none"; return; }
+  const rect = div.getBoundingClientRect();
+  const sheetRect = sheetEl.getBoundingClientRect();
+  const x = e.clientX-rect.left, y = e.clientY-rect.top;
+  magnifier.style.display = "block";
+  const mSize = 150;
+  magnifier.style.left = (e.clientX-sheetRect.left-mSize/2)+"px";
+  magnifier.style.top = (e.clientY-sheetRect.top-mSize/2)+"px";
+  const bgW = rect.width*state.lupaPower, bgH = rect.height*state.lupaPower;
+  magnifier.style.backgroundImage = `url(${it.src})`;
+  magnifier.style.backgroundSize = `${bgW}px ${bgH}px`;
+  magnifier.style.backgroundPosition = `${-(x*state.lupaPower-mSize/2)}px ${-(y*state.lupaPower-mSize/2)}px`;
+}
+
+document.getElementById("lupaToggle").addEventListener("change", e=>{
+  state.lupaOn = e.target.checked;
+  document.getElementById("lupaPowerRow").classList.toggle("active", state.lupaOn);
+  if(!state.lupaOn) magnifier.style.display="none";
+});
+document.getElementById("lupaSlider").addEventListener("input", e=>{
+  state.lupaPower = Number(e.target.value)/10;
+  document.getElementById("lupaVal").textContent = state.lupaPower.toFixed(1)+"×";
+});
+
+function duplicateSelected(){
+  const sel = state.items.find(i=>i.id===state.selectedId);
+  if(!sel) return;
+  const clone = {...sel, id: state.nextId++, x: sel.x+1, y: sel.y+1};
+  state.items.push(clone); state.selectedId = clone.id; renderSheet();
+}
+function deleteSelected(){
+  state.items = state.items.filter(i=>i.id!==state.selectedId);
+  state.selectedId = null; renderSheet();
+}
+document.getElementById("dupBtn").addEventListener("click", duplicateSelected);
+document.getElementById("delBtn").addEventListener("click", deleteSelected);
+document.getElementById("clearBtn").addEventListener("click", ()=>{ state.items=[]; state.selectedId=null; renderSheet(); });
+
+document.getElementById("fillBtn").addEventListener("click", ()=>{
+  const template = state.items.find(i=>i.id===state.selectedId) || state.items[0];
+  if(!template){ alert("Sube una imagen primero."); return; }
+  const dims = sheetDimsCm();
+  const gutter = 0.4;
+  const cols = Math.max(1, Math.floor((dims.w+gutter)/(template.w+gutter)));
+  const rows = Math.max(1, Math.floor((dims.h+gutter)/(template.h+gutter)));
+  const offX = (dims.w-(cols*template.w+(cols-1)*gutter))/2;
+  const offY = (dims.h-(rows*template.h+(rows-1)*gutter))/2;
+  state.items = [];
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      state.items.push({ id: state.nextId++, src: template.src, ratio: template.ratio,
+        w: template.w, h: template.h,
+        x: offX + c*(template.w+gutter), y: offY + r*(template.h+gutter) });
+    }
+  }
+  state.selectedId = state.items[0] ? state.items[0].id : null;
+  document.getElementById("qtyInput").value = cols*rows;
+  renderSheet(); updatePrice();
+  alert(`Se colocaron ${cols*rows} copias (${cols} columnas x ${rows} filas) en la hoja.`);
+});
+
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("fileInput");
+dropzone.addEventListener("click", ()=>fileInput.click());
+["dragenter","dragover"].forEach(ev=>dropzone.addEventListener(ev, e=>{e.preventDefault(); dropzone.classList.add("drag");}));
+["dragleave","drop"].forEach(ev=>dropzone.addEventListener(ev, e=>{e.preventDefault(); dropzone.classList.remove("drag");}));
+dropzone.addEventListener("drop", e=>{ if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener("change", e=>{ if(e.target.files.length) handleFile(e.target.files[0]); });
+
+function handleFile(file){
+  if(!file.type.startsWith("image/")){
+    const rs = document.getElementById("resStatus");
+    rs.className="res-status bad"; rs.textContent="Por ahora la vista previa solo acepta imágenes (JPG/PNG). Los PDF se validan al confirmar el pedido.";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const dims = sheetDimsCm();
+      const ratio = img.naturalWidth/img.naturalHeight;
+      const sel = state.items.find(i=>i.id===state.selectedId);
+      if(sel){
+        sel.src = ev.target.result; sel.naturalW = img.naturalWidth; sel.naturalH = img.naturalHeight; sel.ratio = ratio;
+        sel.h = sel.w/ratio;
+      } else {
+        const prod = PRODUCTS[state.product];
+        let w = dims.w*(prod.defaultItemPct||0.4);
+        let h = w/ratio;
+        if(prod.defaultItemRatio){ w = dims.w*(prod.defaultItemPct||0.3); h = w*(prod.defaultItemRatio[1]/prod.defaultItemRatio[0]); }
+        const it = { id: state.nextId++, src: ev.target.result, naturalW: img.naturalWidth, naturalH: img.naturalHeight,
+          ratio, w, h, x:(dims.w-w)/2, y:(dims.h-h)/2 };
+        state.items.push(it); state.selectedId = it.id;
+      }
+      renderSheet();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function checkResolutionFor(it){
+  const prod = PRODUCTS[state.product];
+  const widthIn = it.w/2.54;
+  const effectiveDpi = Math.round(it.naturalW/widthIn);
+  let cls, msg;
+  if(effectiveDpi>=prod.recDpiGood){ cls="ok"; msg=`Resolución excelente (~${effectiveDpi} dpi al tamaño actual).`; }
+  else if(effectiveDpi>=prod.recDpiMin){ cls="warn"; msg=`Resolución aceptable (~${effectiveDpi} dpi). Puede notarse suave de cerca.`; }
+  else { cls="bad"; msg=`Resolución baja (~${effectiveDpi} dpi) para ${it.w.toFixed(1)} cm de ancho. Usa una imagen más grande o reduce el tamaño.`; }
+  const rs = document.getElementById("resStatus");
+  rs.className = "res-status "+cls; rs.textContent = msg;
+}
+
+const qtyInput = document.getElementById("qtyInput");
+document.getElementById("qtyMinus").addEventListener("click", ()=>{ qtyInput.value=Math.max(1,Number(qtyInput.value)-1); updatePrice(); });
+document.getElementById("qtyPlus").addEventListener("click", ()=>{ qtyInput.value=Number(qtyInput.value)+1; updatePrice(); });
+qtyInput.addEventListener("input", updatePrice);
+
+function updatePrice(){
+  const prod = PRODUCTS[state.product];
+  const qty = Math.max(1, Number(qtyInput.value)||1);
+  document.getElementById("totalPrice").textContent = "S/ "+(prod.pricePerUnit*qty).toFixed(2);
+  document.getElementById("priceNote").textContent = `S/ ${prod.pricePerUnit.toFixed(2)} por ${prod.priceUnitLabel} · Cantidad: ${qty}`;
+}
+document.getElementById("addCart").addEventListener("click", ()=>{
+  alert(`Agregado: ${PRODUCTS[state.product].label} — ${document.getElementById("totalPrice").textContent}\n(Conecta este botón a tu carrito real)`);
+});
+
+selectProduct("gigantografia");
+</script>
+</body>
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Gigantografía personalizada de alta calidad. Medidas y acabados personalizados.">
+    <meta name="keywords" content="gigantografía, impresión, publicidad, banner, impresión gran formato">
+
+    <title>Gigantografía | Mi Tienda</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS exclusivo de esta página -->
+    <link rel="stylesheet" href="producto.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+    <header class="producto-header">
+
+        <div class="header-container">
+
+            <!-- LOGO -->
+            <a href="index.html" class="logo">
+                MI<span>TIENDA</span>
+            </a>
+
+            <!-- NAVEGACIÓN -->
+            <nav class="nav-principal">
+                <a href="index.html">Inicio</a>
+                <a href="index.html#productos">Productos</a>
+                <a href="index.html#nosotros">Nosotros</a>
+                <a href="index.html#contacto">Contacto</a>
+            </nav>
+
+            <!-- CARRITO -->
+            <a href="carrito.html" class="boton-carrito">
+                <span class="icono-carrito">🛒</span>
+                <span>Carrito</span>
+                <span class="contador-carrito" id="cart-count">0</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ====================================================== -->
+    <main>
+
+        <!-- =================================================
+             MIGAS DE PAN
+        ================================================== -->
+        <section class="breadcrumb-section">
+
+            <div class="contenedor">
+
+                <div class="breadcrumb">
+                    <a href="index.html">Inicio</a>
+                    <span>/</span>
+                    <a href="index.html#productos">Productos</a>
+                    <span>/</span>
+                    <strong id="breadcrumbProducto">Gigantografía</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INFORMACIÓN PRINCIPAL DEL PRODUCTO
+        ================================================== -->
+        <section class="producto-principal">
+
+            <div class="contenedor producto-grid">
+
+                <!-- GALERÍA -->
+                <div class="galeria-producto">
+
+                    <div class="imagen-principal-container">
+
+                        <img
+                            id="imagenPrincipal"
+                            src="img/productos/gigantografia.jpg"
+                            alt="Gigantografía personalizada"
+                            class="imagen-principal"
+                        >
+
+                    </div>
+
+
+                    <!-- MINIATURAS -->
+                    <div class="miniaturas" id="miniaturas">
+
+                        <button
+                            class="miniatura activa"
+                            data-imagen="img/productos/gigantografia.jpg"
+                            aria-label="Ver imagen principal"
+                        >
+                            <img src="img/productos/gigantografia.jpg" alt="Gigantografía">
+                        </button>
+
+                        <button
+                            class="miniatura"
+                            data-imagen="img/trabajos/trabajo1.jpg"
+                            aria-label="Ver trabajo realizado 1"
+                        >
+                            <img src="img/trabajos/trabajo1.jpg" alt="Trabajo de gigantografía">
+                        </button>
+
+                        <button
+                            class="miniatura"
+                            data-imagen="img/trabajos/trabajo2.jpg"
+                            aria-label="Ver trabajo realizado 2"
+                        >
+                            <img src="img/trabajos/trabajo2.jpg" alt="Trabajo de impresión">
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACIÓN -->
+                <div class="informacion-producto">
+
+                    <span class="etiqueta-producto">
+                        IMPRESIÓN DE GRAN FORMATO
+                    </span>
+
+                    <h1 id="nombreProducto">
+                        Gigantografía
+                    </h1>
+
+                    <div class="separador-rojo"></div>
+
+                    <p class="descripcion-corta" id="descripcionProducto">
+                        Impresión de gran formato ideal para publicidad,
+                        eventos, negocios, promociones y decoración.
+                    </p>
+
+
+                    <!-- PRECIO -->
+                    <div class="precio-box">
+
+                        <span class="precio-desde">
+                            DESDE
+                        </span>
+
+                        <span class="precio" id="precioProducto">
+                            S/ 49.90
+                        </span>
+
+                    </div>
+
+
+                    <!-- BENEFICIOS -->
+                    <div class="beneficios-producto">
+
+                        <div class="beneficio">
+                            <span class="beneficio-icono">📐</span>
+                            <div>
+                                <strong>Medidas personalizadas</strong>
+                                <small>Elige el tamaño que necesitas</small>
+                            </div>
+                        </div>
+
+                        <div class="beneficio">
+                            <span class="beneficio-icono">🎨</span>
+                            <div>
+                                <strong>Diferentes acabados</strong>
+                                <small>Opciones según tu proyecto</small>
+                            </div>
+                        </div>
+
+                        <div class="beneficio">
+                            <span class="beneficio-icono">🖨️</span>
+                            <div>
+                                <strong>Impresión de calidad</strong>
+                                <small>Colores definidos y duraderos</small>
+                            </div>
+                        </div>
+
+                        <div class="beneficio">
+                            <span class="beneficio-icono">🚚</span>
+                            <div>
+                                <strong>Entrega o recojo</strong>
+                                <small>Coordina la modalidad de entrega</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="acciones-producto">
+
+                        <a 
+                            href="index.html#productos" 
+                            id="btnAgregarCarrito"
+                            class="btn-agregar"
+                        >
+                            🛒 Ver productos
+                        </a>
+                        <a
+                            href="#"
+                            id="btnWhatsapp"
+                            class="btn-whatsapp"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            💬 COTIZAR POR WHATSAPP
+                        </a>
+
+                    </div>
+
+
+                    <div class="mensaje-carrito" id="mensajeCarrito">
+                        Producto agregado correctamente al carrito.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ¿QUÉ ES?
+        ================================================== -->
+        <section class="seccion-informacion">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+
+                    <span>CONOCE NUESTRO PRODUCTO</span>
+
+                    <h2>
+                        ¿QUÉ ES? <strong id="tituloQueEs">GIGANTOGRAFÍA</strong>
+                    </h2>
+
+                    <div class="linea-titulo"></div>
+
+                </div>
+
+
+                <div class="descripcion-amplia">
+
+                    <p>
+                        La gigantografía es una impresión de gran formato
+                        utilizada para comunicar mensajes de manera visual
+                        y llamativa. Es una excelente opción para publicidad,
+                        promociones, eventos, negocios, campañas y decoración.
+                    </p>
+
+                    <p>
+                        Podemos adaptar la impresión a las medidas que
+                        necesitas y ofrecer diferentes alternativas de
+                        materiales y acabados según el uso que tendrá tu
+                        proyecto.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             NUESTROS TRABAJOS
+        ================================================== -->
+        <section class="seccion-trabajos">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion centrado">
+
+                    <span>CALIDAD QUE PUEDES VER</span>
+
+                    <h2>
+                        NUESTROS <strong>TRABAJOS</strong>
+                    </h2>
+
+                    <div class="linea-titulo"></div>
+
+                    <p>
+                        Conoce algunos ejemplos de nuestros trabajos
+                        realizados.
+                    </p>
+
+                </div>
+
+
+                <div class="galeria-trabajos">
+
+                    <div class="trabajo-card">
+
+                        <img
+                            src="img/trabajos/trabajo1.jpg"
+                            alt="Trabajo de gigantografía 1"
+                            loading="lazy"
+                        >
+
+                        <div class="trabajo-overlay">
+                            <span>Gigantografía</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="trabajo-card">
+
+                        <img
+                            src="img/trabajos/trabajo2.jpg"
+                            alt="Trabajo de gigantografía 2"
+                            loading="lazy"
+                        >
+
+                        <div class="trabajo-overlay">
+                            <span>Impresión gran formato</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="trabajo-card">
+
+                        <img
+                            src="img/trabajos/trabajo3.jpg"
+                            alt="Trabajo de gigantografía 3"
+                            loading="lazy"
+                        >
+
+                        <div class="trabajo-overlay">
+                            <span>Publicidad</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             VIDEO
+        ================================================== -->
+        <section class="seccion-video">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion centrado titulo-blanco">
+
+                    <span>MIRA EL RESULTADO</span>
+
+                    <h2>
+                        CONOCE NUESTRO <strong>PROCESO</strong>
+                    </h2>
+
+                    <div class="linea-titulo"></div>
+
+                    <p>
+                        Mira cómo trabajamos y conoce el resultado final.
+                    </p>
+
+                </div>
+
+
+                <div class="video-container">
+
+                    <video
+                        id="videoProducto"
+                        controls
+                        preload="metadata"
+                        poster="img/productos/gigantografia.jpg"
+                    >
+                        <source
+                            src="videos/gigantografia.mp4"
+                            type="video/mp4"
+                        >
+
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CARACTERÍSTICAS
+        ================================================== -->
+        <section class="seccion-caracteristicas">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion centrado">
+
+                    <span>DETALLES DEL PRODUCTO</span>
+
+                    <h2>
+                        CARACTERÍSTICAS
+                    </h2>
+
+                    <div class="linea-titulo"></div>
+
+                </div>
+
+
+                <div class="caracteristicas-grid">
+
+                    <div class="caracteristica-card">
+
+                        <div class="caracteristica-icono">
+                            📐
+                        </div>
+
+                        <h3>MEDIDAS</h3>
+
+                        <p>
+                            Tamaños personalizados según las
+                            necesidades de tu proyecto.
+                        </p>
+
+                    </div>
+
+
+                    <div class="caracteristica-card">
+
+                        <div class="caracteristica-icono">
+                            🎨
+                        </div>
+
+                        <h3>ACABADOS</h3>
+
+                        <p>
+                            Diferentes opciones de acabado
+                            para obtener el resultado que buscas.
+                        </p>
+
+                    </div>
+
+
+                    <div class="caracteristica-card">
+
+                        <div class="caracteristica-icono">
+                            🖨️
+                        </div>
+
+                        <h3>IMPRESIÓN</h3>
+
+                        <p>
+                            Impresión de gran formato con
+                            excelente definición y color.
+                        </p>
+
+                    </div>
+
+
+                    <div class="caracteristica-card">
+
+                        <div class="caracteristica-icono">
+                            📦
+                        </div>
+
+                        <h3>PRODUCCIÓN</h3>
+
+                        <p>
+                            Elaboramos tu pedido según las
+                            especificaciones acordadas.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             PRODUCTOS RELACIONADOS
+        ================================================== -->
+        <section class="seccion-relacionados">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+
+                    <span>TAMBIÉN TE PUEDE INTERESAR</span>
+
+                    <h2>
+                        PRODUCTOS <strong>RELACIONADOS</strong>
+                    </h2>
+
+                    <div class="linea-titulo"></div>
+
+                </div>
+
+
+                <div class="relacionados-grid">
+
+                    <a href="producto.html?producto=sticker" class="relacionado-card">
+
+                        <div class="relacionado-imagen">
+                            <img
+                                src="img/productos/sticker.jpg"
+                                alt="Stickers personalizados"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="relacionado-info">
+                            <span>PERSONALIZADOS</span>
+                            <h3>STICKERS</h3>
+                            <button 
+                                type="button" 
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='producto2.html?producto=sticker';"
+                            >
+                                Ver producto →
+                            </button>
+                        </div>
+
+                    </a>
+
+
+                    <a href="producto.html?producto=banner" class="relacionado-card">
+
+                        <div class="relacionado-imagen">
+                            <img
+                                src="img/productos/banner.jpg"
+                                alt="Banner publicitario"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="relacionado-info">
+                            <span>PUBLICIDAD</span>
+                            <h3>BANNER</h3>
+                            <button 
+                                type="button" 
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='producto2.html?producto=banner';"
+                            >
+                                Ver producto →
+                            </button>
+                        </div>
+
+                    </a>
+
+
+                    <a href="producto.html?producto=vinil" class="relacionado-card">
+
+                        <div class="relacionado-imagen">
+                            <img
+                                src="img/productos/vinil.jpg"
+                                alt="Vinil personalizado"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="relacionado-info">
+                            <span>ADHESIVOS</span>
+                            <h3>VINIL</h3>
+                            <button 
+                                type="button" 
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='producto2.html?producto=vinil';"
+                            >
+                                Ver producto →
+                            </button>
+                        </div>
+
+                    </a>
+
+
+                    <a href="producto.html?producto=uv" class="relacionado-card">
+
+                        <div class="relacionado-imagen">
+                            <img
+                                src="img/productos/uv.jpg"
+                                alt="Impresión UV"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="relacionado-info">
+                            <span>IMPRESIÓN</span>
+                            <h3>IMPRESIÓN UV</h3>
+                            <button 
+                                type="button" 
+                                onclick="event.preventDefault(); event.stopPropagation(); window.location.href='producto2.html?producto=uv';"
+                            >
+                                Ver producto →
+                            </button>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="producto-footer">
+
+        <div class="contenedor footer-contenido">
+
+            <div>
+                <a href="index.html" class="logo">
+                    MI<span>TIENDA</span>
+                </a>
+
+                <p>
+                    Soluciones de impresión y publicidad
+                    para tus proyectos.
+                </p>
+            </div>
+
+            <div class="footer-links">
+
+    <a href="https://www.facebook.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+        📘 Facebook
+    </a>
+
+    <a href="https://www.tiktok.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+        🎵 TikTok
+    </a>
+
+    <a href="https://www.instagram.com/"
+       target="_blank"
+       rel="noopener noreferrer">
+        📷 Instagram
+    </a>
+
+</div>
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Mi Tienda. Todos los derechos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="carrito.js"></script>
+    <script src="producto.js"></script>
+
+</body>
+</html>

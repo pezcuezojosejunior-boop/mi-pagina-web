@@ -1,0 +1,1954 @@
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #222222;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+    width: 100%;
+    min-height: 78px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12, 12, 12, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.header-content {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    transition: transform 0.3s ease;
+}
+
+.logo span {
+    color: #ff1744;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   MENÚ
+========================================================= */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.menu a {
+    position: relative;
+    color: #d6d6d6;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+.menu a:hover {
+    color: #ffffff;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #ff1744;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.menu a.active {
+    color: #ffffff;
+}
+
+.menu a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   CARRITO DEL HEADER
+========================================================= */
+
+.cart-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 16px;
+    background: #ff1744;
+    color: #ffffff;
+    border: 1px solid #ff1744;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(255, 23, 68, 0.20);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.cart-icon {
+    font-size: 15px;
+}
+
+.cart-button:hover {
+    background: #e9143e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 23, 68, 0.35);
+}
+
+.cart-button:active {
+    transform: scale(0.96);
+}
+
+#cart-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #111111;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: calc(100vh - 78px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 75% 45%,
+            rgba(255, 23, 68, 0.12),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #0b0b0b 0%,
+            #151515 55%,
+            #0b0b0b 100%
+        );
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   DECORACIONES DEL HERO
+========================================================= */
+
+.hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-decoration-1 {
+    width: 600px;
+    height: 600px;
+    right: -350px;
+    top: -250px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    animation: decorationFloat 8s ease-in-out infinite;
+}
+
+.hero-decoration-2 {
+    width: 300px;
+    height: 300px;
+    left: -180px;
+    bottom: -180px;
+    border: 1px solid rgba(255, 23, 68, 0.08);
+    animation: decorationFloatReverse 10s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   CONTENIDO HERO
+========================================================= */
+
+.hero-content {
+    width: 100%;
+    min-height: calc(100vh - 78px);
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================================
+   TEXTO HERO
+========================================================= */
+
+.hero-text {
+    width: 58%;
+    max-width: 720px;
+    animation: heroTextAppear 0.9s ease both;
+}
+
+.hero-small {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: #ff1744;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-small::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: #ff1744;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 23, 68, 0.8);
+    animation: heroDotPulse 2s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   TÍTULO HERO
+========================================================= */
+
+.hero h1 {
+    max-width: 750px;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(55px, 7vw, 95px);
+    line-height: 0.93;
+    letter-spacing: -4px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    display: inline-block;
+    position: relative;
+    color: #ff1744;
+}
+
+.hero h1 span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 4px;
+    background: #ff1744;
+    border-radius: 10px;
+    transform-origin: left;
+    animation: lineAppear 1s ease 0.8s both;
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN HERO
+========================================================= */
+
+.hero-description {
+    max-width: 520px;
+    margin-top: 32px;
+    color: #b7b7b7;
+    font-size: 17px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+
+/* =========================================================
+   BOTONES HERO
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 35px;
+    animation: fadeUp 0.8s ease 0.6s both;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 22px;
+    background: #ff1744;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.22);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.hero-button span {
+    font-size: 20px;
+    transition: transform 0.25s ease;
+}
+
+.hero-button:hover {
+    background: #e9143e;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(255, 23, 68, 0.35);
+}
+
+.hero-button:hover span {
+    transform: translateX(5px);
+}
+
+.hero-button:active {
+    transform: scale(0.96);
+}
+
+.hero-link {
+    position: relative;
+    padding-bottom: 5px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.hero-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+
+/* =========================================================
+   ELEMENTO VISUAL HERO
+========================================================= */
+
+.hero-visual {
+    width: 42%;
+    height: 520px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-circle {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 23, 68, 0.18),
+            rgba(255, 23, 68, 0.04) 55%,
+            transparent 70%
+        );
+
+    border: 1px solid rgba(255, 23, 68, 0.18);
+
+    box-shadow:
+        0 0 100px rgba(255, 23, 68, 0.08);
+
+    animation: heroCircleFloat 6s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   TARJETAS DECORATIVAS HERO
+========================================================= */
+
+.hero-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+    color: #ff1744;
+    font-weight: 900;
+}
+
+.hero-card-1 {
+    width: 120px;
+    height: 120px;
+    top: 65px;
+    right: 40px;
+    border-radius: 25px;
+    font-size: 45px;
+    transform: rotate(12deg);
+    animation: cardFloat1 5s ease-in-out infinite;
+}
+
+.hero-card-2 {
+    width: 90px;
+    height: 90px;
+    bottom: 85px;
+    left: 35px;
+    border-radius: 20px;
+    font-size: 40px;
+    transform: rotate(-12deg);
+    animation: cardFloat2 6s ease-in-out infinite;
+}
+
+.hero-card-3 {
+    width: 70px;
+    height: 70px;
+    top: 180px;
+    left: 55px;
+    border-radius: 18px;
+    font-size: 25px;
+    animation: cardFloat3 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   INDICADOR SCROLL
+========================================================= */
+
+.hero-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+
+.hero-scroll span {
+    width: 1px;
+    height: 35px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ff1744,
+            transparent
+        );
+
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+.hero-scroll p {
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================================
+   PRODUCTOS
+========================================================= */
+
+.products-section {
+    position: relative;
+    padding: 115px 0 125px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 23, 68, 0.035),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(0, 0, 0, 0.035),
+            transparent 30%
+        ),
+        linear-gradient(
+            180deg,
+            #000000 0%,
+            #670014 100%
+        );
+}
+
+.products-section::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 85%;
+    height: 1px;
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 23, 68, 0.20),
+            transparent
+        );
+}
+
+.products-section::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -280px;
+    top: 40px;
+
+    border: 1px solid rgba(255, 23, 68, 0.08);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 50px #ff1744,
+        0 0 0 100px #95001d;
+
+    pointer-events: none;
+
+    animation:
+        productsDecorationFloat 9s ease-in-out infinite;
+}
+
+.products-section .container {
+    position: relative;
+    z-index: 5;
+}
+
+
+/* =========================================================
+   TÍTULO PRODUCTOS
+========================================================= */
+
+.section-title {
+    position: relative;
+    margin-bottom: 55px;
+    animation: fadeUp 0.8s ease both;
+}
+
+.section-title p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+
+    color: #ff1744;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-title p::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+
+    background: #ff1744;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 10px rgba(255, 23, 68, 0.25);
+}
+
+.section-title h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1;
+    letter-spacing: -2px;
+    font-weight: 900;
+}
+/* =========================================================
+   GRID PRODUCTOS
+========================================================= */
+
+.products-grid {
+    position: relative;
+    display: grid;
+
+    /* 3 tarjetas del mismo tamaño */
+    grid-template-columns: repeat(3, 260px);
+
+    /* Centrar las 3 tarjetas */
+    justify-content: center;
+
+    gap: 28px;
+}
+
+.products-grid::before {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    top: 50%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 23, 68, 0.10),
+            transparent
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   TARJETAS DE PRODUCTOS
+========================================================= */
+
+.product-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 260px;
+    min-width: 0;
+
+    background: #bb072a;
+
+    border: 1px solid rgba(0, 0, 0, 0.07);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.05);
+
+    animation:
+        productAppear 0.7s ease both;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.product-card:nth-child(1) {
+    animation-delay: 0.10s;
+}
+
+.product-card:nth-child(2) {
+    animation-delay: 0.20s;
+}
+
+.product-card:nth-child(3) {
+    animation-delay: 0.30s;
+}
+
+
+/* Línea superior de la tarjeta */
+
+.product-card::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #ff1744,
+            transparent
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease;
+
+    z-index: 5;
+}
+
+
+/* Hover de la tarjeta */
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+
+    border-color:
+        rgba(255, 23, 68, 0.20);
+
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   IMAGEN DEL PRODUCTO
+========================================================= */
+
+.product-image {
+    position: relative;
+
+    width: 100%;
+
+    /* Mantiene todas las imágenes cuadradas */
+    aspect-ratio: 1 / 1;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7f7f7,
+            #eeeeee
+        );
+
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.6s cubic-bezier(
+            0.2,
+            0.7,
+            0.2,
+            1
+        );
+}
+
+
+/* Zoom de imagen */
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+
+/* Oscurecimiento al pasar el mouse */
+
+.product-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.18),
+            transparent 45%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.35s ease;
+
+    pointer-events: none;
+}
+
+.product-card:hover .product-image::after {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+/* Pantallas medianas */
+
+@media (max-width: 900px) {
+
+    .products-grid {
+        grid-template-columns: repeat(2, 260px);
+    }
+
+}
+
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .product-card {
+        width: 260px;
+    }
+
+}
+
+/* =========================================================
+   BOTÓN VER PRODUCTO
+========================================================= */
+
+.view-product {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+
+    transform: translate(-50%, 15px);
+
+    z-index: 5;
+
+    padding: 10px 16px;
+
+    background: rgba(17, 17, 17, 0.95);
+    color: #ffffff;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+/* APARECE AL PASAR EL MOUSE SOBRE LA IMAGEN */
+
+.product-card:hover .view-product {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+
+    pointer-events: auto;
+}
+
+/* HOVER DEL BOTÓN */
+
+.view-product:hover {
+    background: #ff1744;
+}
+
+/* =========================================================
+   INFORMACIÓN PRODUCTO
+========================================================= */
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 24px;
+}
+
+.product-info h3 {
+    margin-bottom: 9px;
+
+    color: #111111;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    transition:
+        color 0.25s ease;
+}
+
+.product-card:hover .product-info h3 {
+    color: #ffffff;
+}
+
+.product-description {
+    margin-bottom: 18px;
+
+    color: #777777;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.product-price {
+    margin-bottom: 20px;
+
+    color: #111111;
+
+    font-size: 22px;
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   BOTÓN AGREGAR AL CARRITO
+========================================================= */
+
+.add-cart {
+    position: relative;
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    overflow: hidden;
+
+    background: #111111;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.25s ease,
+        box-shadow 0.3s ease;
+}
+
+.add-cart::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.15),
+            transparent
+        );
+
+    transition:
+        left 0.5s ease;
+}
+
+.add-cart:hover::before {
+    left: 130%;
+}
+
+.add-cart:hover {
+    background: #ff1744;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(255, 23, 68, 0.25);
+}
+
+.add-cart:active {
+    transform:
+        scale(0.97);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    position: relative;
+
+    padding: 45px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0b0b0b,
+            #151515
+        );
+
+    color: #ffffff;
+
+    text-align: center;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer p {
+    color: #888888;
+    font-size: 13px;
+}
+.footer-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-links a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    transition: 0.3s ease;
+}
+
+.footer-links a svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+.footer-links a:hover {
+    background: #e01020;
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   WHATSAPP FLOTANTE
+========================================================= */
+
+.whatsapp-button {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #25d366;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 27px;
+    line-height: 1;
+
+    text-decoration: none;
+
+    z-index: 2000;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.20);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.whatsapp-button::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -6px;
+
+    border:
+        2px solid #25d366;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    animation:
+        whatsappPulse 2.5s ease-out infinite;
+
+    pointer-events: none;
+}
+
+.whatsapp-button:hover {
+    background: #20bd5a;
+
+    transform:
+        scale(1.08)
+        translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(37, 211, 102, 0.40);
+}
+
+.whatsapp-button:active {
+    transform:
+        scale(0.92);
+}
+
+
+/* =========================================================
+   ANIMACIONES
+========================================================= */
+
+@keyframes heroTextAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes lineAppear {
+
+    from {
+        transform:
+            scaleX(0);
+    }
+
+    to {
+        transform:
+            scaleX(1);
+    }
+}
+
+
+@keyframes heroDotPulse {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1);
+
+        box-shadow:
+            0 0 10px rgba(255, 23, 68, 0.5);
+    }
+
+    50% {
+
+        transform:
+            scale(1.4);
+
+        box-shadow:
+            0 0 20px rgba(255, 23, 68, 0.9);
+    }
+}
+
+
+@keyframes heroCircleFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            translateY(-15px)
+            scale(1.02);
+    }
+}
+
+
+@keyframes cardFloat1 {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(12deg)
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            rotate(16deg)
+            translateY(-18px);
+    }
+}
+
+
+@keyframes cardFloat2 {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(-12deg)
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            rotate(-8deg)
+            translateY(15px);
+    }
+}
+
+
+@keyframes cardFloat3 {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(0deg)
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            rotate(8deg)
+            translateY(-12px);
+    }
+}
+
+
+@keyframes scrollLine {
+
+    0%,
+    100% {
+
+        opacity: 0.4;
+
+        transform:
+            scaleY(0.7);
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scaleY(1);
+    }
+}
+
+
+@keyframes productAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes productsDecorationFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-20px)
+            rotate(6deg);
+    }
+}
+
+
+@keyframes decorationFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(20px)
+            rotate(5deg);
+    }
+}
+
+
+@keyframes decorationFloatReverse {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-15px)
+            rotate(-5deg);
+    }
+}
+
+
+@keyframes whatsappPulse {
+
+    0% {
+
+        transform:
+            scale(0.85);
+
+        opacity: 0.7;
+    }
+
+    70% {
+
+        transform:
+            scale(1.25);
+
+        opacity: 0;
+    }
+
+    100% {
+
+        transform:
+            scale(1.25);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .menu {
+        gap: 18px;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(50px, 7vw, 75px);
+    }
+
+    .hero-visual {
+        opacity: 0.45;
+    }
+
+    .products-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   TABLET PEQUEÑA
+========================================================= */
+
+@media (max-width: 800px) {
+
+    /* HEADER */
+
+    .header {
+        min-height: 68px;
+    }
+
+    .header-content {
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    .cart-button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero-content {
+        min-height: 650px;
+
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-text {
+        width: 100%;
+
+        position: relative;
+        z-index: 10;
+    }
+
+    .hero h1 {
+        font-size:
+            clamp(48px, 12vw, 68px);
+
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        max-width: 450px;
+    }
+
+    .hero-visual {
+        position: absolute;
+
+        width: 100%;
+        height: 100%;
+
+        right: 0;
+
+        opacity: 0.30;
+
+        pointer-events: none;
+    }
+
+    .hero-circle {
+        width: 350px;
+        height: 350px;
+    }
+
+    .hero-buttons {
+        gap: 18px;
+    }
+
+    .hero-scroll {
+        display: none;
+    }
+
+
+    /* PRODUCTOS */
+
+    .products-section {
+        padding:
+            85px 0 95px;
+    }
+
+    .products-grid {
+        gap: 22px;
+    }
+}
+
+
+/* =========================================================
+   CELULARES
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+
+    /* HEADER */
+
+    .header-content {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .cart-button {
+        padding: 8px 10px;
+        gap: 5px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero-content {
+        min-height: 600px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+        line-height: 0.98;
+    }
+
+    .hero-small {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        margin-top: 25px;
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .hero-button {
+        padding: 14px 20px;
+    }
+
+
+    /* PRODUCTOS */
+
+    .products-section {
+        padding:
+            70px 0 85px;
+    }
+
+    .section-title {
+        margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+
+    /* WHATSAPP */
+
+    .whatsapp-button {
+        width: 56px;
+        height: 56px;
+
+        right: 18px;
+        bottom: 18px;
+
+        font-size: 24px;
+    }
+}
+/* =========================================================
+   CONTACTO - TARJETAS HORIZONTALES
+========================================================= */
+
+.contact-section {
+    padding: 90px 0 100px;
+    background: #080808;
+    color: #ffffff;
+}
+
+
+/* TÍTULO */
+
+.contact-section .section-title {
+    margin-bottom: 50px;
+}
+
+.contact-section .section-title p {
+    color: #ff1744;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.contact-section .section-title h2 {
+    color: #ffffff;
+    font-size: clamp(40px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+
+/* =========================================================
+   TARJETAS EN HORIZONTAL
+========================================================= */
+
+.contact-content {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   TARJETA
+========================================================= */
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 180px;
+
+    padding: 25px 22px;
+
+    background: #111111;
+
+    border: 1px solid #222222;
+
+    border-radius: 4px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* HOVER */
+
+.contact-item:hover {
+    transform: translateY(-5px);
+
+    background: #141414;
+
+    border-color: #ff1744;
+}
+
+
+/* =========================================================
+   ICONO
+========================================================= */
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    background: #1b080b;
+
+    color: #ff1744;
+
+    border-radius: 3px;
+
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.contact-item h3 {
+    margin: 0 0 8px;
+
+    color: #ff1744;
+
+    font-size: 10px;
+    font-weight: 900;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+.contact-item p {
+    margin: 0 0 4px;
+
+    color: #a5a5a5;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ENLACE WHATSAPP
+========================================================= */
+
+.contact-item a {
+    display: inline-block;
+
+    margin-top: 2px;
+
+    color: #a5a5a5;
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: #ff1744;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .contact-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   CELULAR
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .contact-section {
+        padding: 70px 0 80px;
+    }
+
+    .contact-section .section-title h2 {
+        font-size: 40px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-item {
+        min-height: auto;
+    }
+}
+
+
+/* =========================================================
+   CELULARES MUY PEQUEÑOS
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .cart-button span:not(.cart-icon):not(#cart-count) {
+        display: none;
+    }
+
+    .cart-button {
+        min-width: 42px;
+        justify-content: center;
+    }
+
+    .product-info h3 {
+        font-size: 18px;
+    }
+
+    .product-price {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================================
+   REDUCIR ANIMACIONES SI EL USUARIO LO PREFIERE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+}
